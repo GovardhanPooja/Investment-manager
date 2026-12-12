@@ -1,13 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#022c22">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Invest & Expenses">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<title>Investments & Expenses Manager</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investments & Expenses Manager</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#022c22"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{--green:#064e3b;--dark:#022c22;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7f6;--red:#dc2626;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,system-ui,Arial;color:#17211d}
@@ -40,7 +33,7 @@ td input,td select{min-width:95px;padding:6px;font-size:12px}
 <header><div><h1>Investments & Expenses</h1><p>One place to manage personal and business money</p></div><div style="font-size:12px;color:#d1e7dc">Private workspace · Saved in this browser</div></header>
 <div class="layout"><aside>
 <div class="navtitle">OVERVIEW</div><button class="nav active" data-page="dashboard">▦ Dashboard</button>
-<div class="navtitle">INVESTMENTS</div><button class="nav" data-page="interest">↗ Interest</button><button class="nav" data-page="forex">◈ Forex Investment</button><button class="nav" data-page="cow">♧ Cow Farm</button>
+<div class="navtitle">INVESTMENTS</div><button class="nav" data-page="interest">↗ Interest</button><button class="nav" data-page="forex">◈ Forex Investment</button><button class="nav" data-page="cow">♧ Cow Farm</button><div id="customInvestmentNav"></div><button class="nav" type="button" onclick="addInvestmentPlan()">＋ Add investment plan</button>
 <div class="navtitle">EXPENSES</div><button class="nav" data-page="expenses">− Expenses</button>
 <div class="navtitle">SETTINGS</div><button class="nav" data-page="backup">⇩ Backup / Restore</button>
 </aside><main id="app"></main></div>
@@ -50,11 +43,14 @@ const KEY='invest_expense_manager_v1';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const money=n=>'₹'+(Number(n||0)).toLocaleString('en-IN',{maximumFractionDigits:2});
 let state=load();
-function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}return {interest:[],expenses:[],forex:clone(imported.forex),cow:clone(imported.cow)}}
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!s)s={interest:[],expenses:[],forex:clone(imported.forex),cow:clone(imported.cow),investmentPlans:[]};s.interest=s.interest||[];s.expenses=s.expenses||[];s.forex=s.forex||clone(imported.forex);s.cow=s.cow||clone(imported.cow);s.investmentPlans=s.investmentPlans||[];s.investmentPlans.forEach(x=>{if(!s[x.id])s[x.id]=newPlanData()});return s}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function nav(page){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render(page)}
-document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+document.querySelectorAll('.nav[data-page]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+function renderInvestmentNav(){let host=document.getElementById('customInvestmentNav');if(!host)return;host.innerHTML=state.investmentPlans.map(x=>`<button class="nav" data-page="${esc(x.id)}">◇ ${esc(x.name)}</button>`).join('');host.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)))}
+function newPlanData(){return {analysis:{columns:['Investment Name','Date','Investment Amount','Notes'],rows:[]},slots:{'Slot 1':{columns:['Date','Description','Amount','Status','Notes'],rows:[]}}}}
+function addInvestmentPlan(){let name=prompt('Enter the new investment plan name:');if(!name||!name.trim())return;name=name.trim();if(['Interest','Forex Investment','Cow Farm','Expenses'].some(x=>x.toLowerCase()===name.toLowerCase())||state.investmentPlans.some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('This investment plan already exists.');let id='plan_'+Date.now();state.investmentPlans.push({id,name});state[id]=newPlanData();save();renderInvestmentNav();nav(id)}
 function shell(title,desc,body){return `<h2>${title}</h2><p class="sub">${desc}</p>${body}`}
 function stat(label,value,cls=''){return `<div class="card"><div class="kicker">${label}</div><div class="value ${cls}">${value}</div></div>`}
 function dashboard(){let inv=state.interest.reduce((a,x)=>a+Number(x.principal||0),0);let exp=state.expenses.reduce((a,x)=>a+Number(x.amount||0),0);let monthly=state.interest.reduce((a,x)=>a+Number(x.principal||0)*Number(x.rate||0)/100,0);
@@ -80,22 +76,15 @@ function setupExpenses(){expenseForm.onsubmit=e=>{e.preventDefault();state.expen
 function renderExpenseRows(){let f=expenseFilter.value,rows=state.expenses.map((x,i)=>({...x,i})).filter(x=>f==='All'||x.type===f).sort((a,b)=>(b.date||'').localeCompare(a.date||''));expenseRows.innerHTML=rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.category)}</td><td class="red">${money(x.amount)}</td><td>${esc(x.to)}</td><td>${esc(x.notes)}</td><td><button class="small danger" onclick="delExpense(${x.i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No expenses found.</td></tr>'}
 function delExpense(i){if(confirm('Delete this expense?')){state.expenses.splice(i,1);save();nav('expenses')}}
 function tableHTML(obj,prefix){let cols=obj.columns||[],rows=obj.rows||[];return `<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th>Action</th></tr></thead><tbody>${rows.map((r,i)=>`<tr>${cols.map(c=>`<td><input value="${esc(r[c]??'')}" data-row="${i}" data-col="${esc(c)}" aria-label="${esc(c)} row ${i+1}"></td>`).join('')}<td><button class="small danger" onclick="removeSheetRow('${prefix}',${i})">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
-function sheetPage(kind){let title=kind==='forex'?'Forex Investment':'Cow Farm';let d=state[kind];let slots=d.slots;let keys=Object.keys(slots);let active=window.sheetActive?.[kind]||keys[0];window.sheetActive=window.sheetActive||{};window.sheetActive[kind]=active;
-let summary=d.analysis;return shell(title,'Your uploaded spreadsheet structure is loaded below. Click any cell to edit; changes are saved automatically.',`<div class="panel"><h3>Investment overview</h3>${tableHTML(summary,kind+'-analysis')}</div><div class="tabs">${keys.map(k=>`<button class="${k===active?'active':''}" onclick="setSheet('${kind}','${k}')">${k}</button>`).join('')}</div><div class="toolbar"><h3>${active} · Editable table</h3><button onclick="addSheetRow('${kind}','${active}')">+ Add row</button></div><div id="sheetTable">${tableHTML(slots[active],kind+'-'+active)}</div><p class="notice">Tip: Click a cell to change its value. Use Add row to append a blank record, or Delete to remove a row.</p>`)}
+function sheetPage(kind){let custom=state.investmentPlans.find(x=>x.id===kind);let title=custom?custom.name:(kind==='forex'?'Forex Investment':'Cow Farm');let d=state[kind];let slots=d.slots;let keys=Object.keys(slots);let active=window.sheetActive?.[kind]||keys[0];if(!keys.includes(active))active=keys[0];window.sheetActive=window.sheetActive||{};window.sheetActive[kind]=active;let summary=d.analysis;return shell(title,'Edit any cell; your changes are saved automatically in this browser.',`<div class="panel"><div class="toolbar"><h3>Investment overview</h3><button onclick="addSheetRow('${kind}','analysis')">＋ Add overview row</button></div>${tableHTML(summary,kind+'::analysis')}</div><div class="toolbar"><h3>Investment slots</h3><button class="secondary" onclick="addInvestmentSlot('${kind}')">＋ Add slot</button></div><div class="tabs">${keys.map(k=>`<button class="${k===active?'active':''}" onclick="setSheet('${kind}','${k}')">${esc(k)}</button>`).join('')}</div><div class="toolbar"><h3>${esc(active)} · Editable table</h3><button onclick="addSheetRow('${kind}','${active}')">＋ Add row</button></div><div id="sheetTable">${tableHTML(slots[active],kind+'::'+active)}</div><p class="notice">Add rows to the overview and each slot. Add new slots whenever you need them. All changes are saved automatically.</p>`)}
 function setSheet(kind,k){window.sheetActive=window.sheetActive||{};window.sheetActive[kind]=k;nav(kind)}
-function saveSheetInput(el,kind,slot){let [row,col]=[Number(el.dataset.row),el.dataset.col];let target;if(slot==='analysis')target=state[kind].analysis;else target=state[kind].slots[slot];target.rows[row][col]=el.value;save()}
-function addSheetRow(kind,slot){let t=state[kind].slots[slot];let r={};t.columns.forEach(c=>r[c]='');t.rows.push(r);save();nav(kind)}
-function removeSheetRow(prefix,i){let parts=prefix.split('-'),kind=parts[0],slot=parts.slice(1).join('-');if(confirm('Delete this row?')){if(slot==='analysis')state[kind].analysis.rows.splice(i,1);else state[kind].slots[slot].rows.splice(i,1);save();nav(kind)}}
+function saveSheetInput(el,kind,slot){let row=Number(el.dataset.row),col=el.dataset.col;let target=slot==='analysis'?state[kind].analysis:state[kind].slots[slot];if(target&&target.rows[row]){target.rows[row][col]=el.value;save()}}
+function addSheetRow(kind,slot){let t=slot==='analysis'?state[kind].analysis:state[kind].slots[slot];if(!t)return;let r={};t.columns.forEach(c=>r[c]='');t.rows.push(r);save();nav(kind)}
+function addInvestmentSlot(kind){let name=prompt('Enter a name for the new slot (example: Slot 2):');if(!name||!name.trim())return;name=name.trim();if(state[kind].slots[name])return alert('A slot with this name already exists.');let first=Object.values(state[kind].slots)[0];state[kind].slots[name]={columns:[...first.columns],rows:[]};window.sheetActive=window.sheetActive||{};window.sheetActive[kind]=name;save();nav(kind)}
+function removeSheetRow(prefix,i){let parts=prefix.split('::'),kind=parts[0],slot=parts.slice(1).join('::');if(confirm('Delete this row?')){let target=slot==='analysis'?state[kind].analysis:state[kind].slots[slot];if(target)target.rows.splice(i,1);save();nav(kind)}}
 function backupPage(){return shell('Backup / Restore','Download a backup before changing devices or clearing browser data.',`<div class="panel"><h3>Data backup</h3><p>All records are saved in this browser only. Export a JSON backup regularly.</p><button onclick="exportData()">Download backup</button> <label style="margin-top:20px">Restore from JSON backup</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="secondary" style="margin-top:10px" onclick="restoreData()">Restore backup</button><p class="notice">Restoring replaces the data currently stored in this browser.</p></div>`)}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='investment-expense-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function restoreData(){let f=restoreFile.files[0];if(!f)return alert('Choose a JSON backup file first.');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.interest||!d.expenses||!d.forex||!d.cow)throw Error();state=d;save();nav('dashboard');alert('Backup restored.')}catch(e){alert('Invalid backup file.')}};r.readAsText(f)}
-function render(page){let app=document.getElementById('app');if(page==='dashboard')app.innerHTML=dashboard();if(page==='interest'){app.innerHTML=interestPage();setupInterest()}if(page==='expenses'){app.innerHTML=expensePage();setupExpenses()}if(page==='forex'||page==='cow'){app.innerHTML=sheetPage(page);document.querySelectorAll('#sheetTable input').forEach(el=>el.addEventListener('change',()=>saveSheetInput(el,page,window.sheetActive[page])));document.querySelectorAll('.panel input').forEach(el=>el.addEventListener('change',()=>saveSheetInput(el,page,'analysis')))}if(page==='backup')app.innerHTML=backupPage()}
-render('dashboard');
-</script><script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Offline setup unavailable:', err));
-  });
-}
-</script>
-</body></html>
+function render(page){let app=document.getElementById('app');if(page==='dashboard')app.innerHTML=dashboard();if(page==='interest'){app.innerHTML=interestPage();setupInterest()}if(page==='expenses'){app.innerHTML=expensePage();setupExpenses()}if(page==='forex'||page==='cow'||state.investmentPlans.some(x=>x.id===page)){app.innerHTML=sheetPage(page);let active=window.sheetActive?.[page];document.querySelectorAll('#sheetTable input').forEach(el=>el.addEventListener('change',()=>saveSheetInput(el,page,active)));document.querySelectorAll('.panel input').forEach(el=>el.addEventListener('change',()=>saveSheetInput(el,page,'analysis')))}if(page==='backup')app.innerHTML=backupPage()}
+renderInvestmentNav();render('dashboard');
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script></body></html>

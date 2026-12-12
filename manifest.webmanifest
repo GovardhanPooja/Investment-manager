@@ -1,20 +1,10 @@
 {
-  "id": "./",
   "name": "Investments & Expenses Manager",
-  "short_name": "Invest & Expenses",
-  "description": "Offline-first personal and business investment and expense tracker.",
+  "short_name": "Investments",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#f5f7f6",
   "theme_color": "#022c22",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }
