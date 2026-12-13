@@ -1,20 +1,32 @@
-INVESTMENTS & EXPENSES MANAGER – UPDATE 2
+INVESTMENTS & EXPENSES MANAGER — FULL PWA PACKAGE
 
-Files: index.html, manifest.webmanifest, service-worker.js, icon.svg, README.txt
+FILES
+- index.html: complete investment and expense manager
+- manifest.webmanifest: installable PWA configuration
+- service-worker.js: offline cache (v4)
+- icon.svg: app icon
 
-NEW FEATURES
-- Interest records now include phone number, due date, reminder date, Pending/Received status and amount received.
-- The app shows upcoming/overdue interest reminders and provides tap-to-call phone links. Browser notifications are best-effort and are checked when the app is opened; they are not guaranteed while the app is closed because this is a local-only app without a push server.
-- Forex slots are limited to 10 rows. The Add row button is hidden after 10 rows. A Forex slot becomes read-only when all 10 rows are marked Done or Received.
-- Investment dashboard summaries show invested, received, pending amounts and Done/Pending counts. The summary appears on the main dashboard and at the top of investment pages.
-- Existing investment categories and custom plans are retained.
+FEATURES
+- Main combined dashboard with total invested, received, pending and Done/Pending counts
+- Separate Interest, Forex Investment and Cow Farm dashboards
+- Interest records include borrower phone number, amount lent, rate, expected monthly interest, due date, reminder date, received amount and status
+- Expected monthly interest and monthly rate update each other when edited
+- WhatsApp reminder buttons on Interest records and the Interest reminders list; opens WhatsApp with a prefilled message for user review and sending
+- In-app due/overdue reminders and optional browser notifications when permission is granted
+- Forex slots allow up to 10 rows; a slot locks when it has exactly 10 rows and all statuses are Done or Received
+- Cow Farm and Forex overview/slot tables can be extended
+- Add custom investment plans from the left navigation
+- Business and personal expense tracking
+- JSON backup and restore
+- Local browser storage; no account or server database
 
-UPDATE
-1. Before updating, open the current app and use Backup / Restore > Download backup.
-2. Extract this ZIP.
-3. Upload all five files directly into the root of your existing GitHub repository, replacing the same-named files.
-4. Commit changes and wait for GitHub Pages to deploy.
-5. Reopen the existing app URL. If an old version remains, close the app and reopen it; the service worker cache version has been updated.
+DEPLOY / UPDATE
+Upload all five files directly into the root of the existing GitHub repository and commit changes. Keep GitHub Pages configured for branch main and folder /(root).
 
-DATA
-The app continues using the existing localStorage key (invest_expense_manager_v1) to preserve records in the same browser/device. Do not clear browser site data. Data remains local to each device; use the app backup to move it.
+IMPORTANT DATA NOTES
+- The app keeps the existing localStorage key: invest_expense_manager_v1.
+- Before replacing files, export a JSON backup from the existing app.
+- Records remain on the same device and browser; they do not automatically sync across devices.
+- WhatsApp reminders are not sent automatically. The button opens WhatsApp with a prefilled message; the user must press Send.
+- Browser notifications are best-effort and may not run when the app/browser is closed.
+- Forex slot locking is a UI protection, not an encryption/security boundary.
