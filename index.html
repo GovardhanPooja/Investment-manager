@@ -310,7 +310,24 @@ table.mcards tr{background:#fffdf7;border-color:#e9e1c6}
 .slot-card-foot button.danger,.pic-actions button.danger{color:#b42318}
 .ov-controls .tab.active{background:#0c6248;border-color:#0c6248;color:#fff}
 .cow-hero .ih-mark{background:linear-gradient(145deg,#ffe58a,#d6a72c)}
-</style></head><body><div class="app"><aside class="side"><div class="brand">◈ Finance Manager</div><button class="nav active" data-page="home">▦ Overview</button><button class="nav" data-page="forex">↗ Forex Investment</button><button class="nav" data-page="cow">♧ Cow Farm</button><button class="nav" data-page="interest">₹ Interest Investment</button><button class="nav" data-page="business">▤ Income &amp; Expenses</button><button class="nav" data-page="personal">⌂ Personal Salary & Expenses</button><button class="nav" data-page="reports">▤ Reports & Tools</button><button class="nav" id="addPlanNav" onclick="openImportWizard()">＋ Add Investment Plan</button><div id="dynamicNavs"></div><button class="nav" id="lockNav" onclick="authLockNow()">🔒 Lock app</button><button class="nav" id="pwNav" onclick="authChangePw()">🔑 Change password</button></aside><main class="main"><div class="top"><div><h1 id="heading">Overview</h1><div class="muted">Business and personal finances, tracked separately</div></div><span class="pill active">Preview version</span></div><section id="home"><div id="overviewDashboard"></div><div id="legacyOverview" hidden aria-hidden="true"><div class="grid"><div class="card metric"><small>Total Forex investment</small><strong id="totalForex">—</strong></div><div class="card metric"><small>Forex received records</small><strong id="doneForex">—</strong></div><div class="card metric"><small>Cow farm expected returns</small><strong id="cowExpected">—</strong></div><div class="card metric"><small>Personal expenses</small><strong>Separate</strong></div></div><div class="card"><h2>Forex slot summary</h2><div class="tablewrap"><table id="summaryTable"></table></div></div><div class="grid" id="overviewInvestmentMetrics"></div></div></section><section id="forex" class="hidden"><div class="investment-hero forex-hero"><div class="ih-top"><span class="ih-mark">↗</span><span class="ih-tag">INVESTMENT DASHBOARD</span></div><h2>Forex Investment</h2><p>Track your forex capital, slots, returns and received payments in one place.</p><div class="ih-actions"><span>Portfolio overview</span><span>Payment tracking</span><span>Slot details</span></div></div><div class="grid" id="forexMetrics"></div><div class="card"><div class="sectionhead"><div><h2>Forex investment summary</h2><div class="subtle">Portfolio totals and payment status across all slots</div></div><button class="primary" onclick="addForexSlot()">＋ Add slot</button></div><div class="grid" id="forexSummaryMetrics"></div><div class="tablewrap"><table id="forexSummaryTable"></table></div></div><div class="card"><div class="sectionhead"><h2>Forex investment slots</h2><span class="subtle">Completed rows are locked; completed slots remain view-only</span></div><div class="tabs" id="slotTabs"></div><div id="slotContent"></div></div></section><section id="cow" class="hidden"><div class="investment-hero cow-hero"><div class="ih-top"><span class="ih-mark">♧</span><span class="ih-tag">INVESTMENT DASHBOARD</span></div><h2>Cow Farm Investment</h2><p>Monitor each farm plan, investor contribution and monthly return schedule.</p><div class="ih-actions"><span>Farm plans</span><span>Monthly returns</span><span>Investor sharing</span></div></div><div class="grid" id="cowMetrics"></div><div class="card"><div class="sectionhead"><div><h2>Cow Farm – investment summary</h2><p class="muted">Manage separate cow farm plans and their monthly return schedules.</p></div><button class="primary" onclick="addCowSlot()">＋ Add slot</button></div><div class="tablewrap"><table id="cowPlanSummary"></table></div></div><div class="card"><div class="sectionhead"><h2>Cow Farm payment schedule</h2><button onclick="deleteCowSlot()">Delete selected slot</button></div><div class="tabs" id="cowSlotTabs"></div><div class="tablewrap"><table id="cowTable"></table></div></div></section><section id="interest" class="hidden"><div class="investment-hero interest-hero"><div class="ih-top"><span class="ih-mark">₹</span><span class="ih-tag">INVESTMENT DASHBOARD</span></div><h2>Interest Investment</h2><p>Manage person-wise capital, monthly interest and payment history.</p><div class="ih-actions"><span>Investor accounts</span><span>Monthly interest</span><span>Payment ledger</span></div></div><div class="grid" id="interestMetrics"></div><div class="card"><h2>Add person / investment</h2><div class="formrow"><div class="field"><label>Person name</label><input id="iName" placeholder="Full name"></div><div class="field"><label>Mobile number (WhatsApp)</label><input id="iPhone" placeholder="91XXXXXXXXXX" type="tel"></div><div class="field"><label>Amount given (₹)</label><input id="iPrincipal" type="number" min="0" placeholder="Amount"></div><div class="field"><label>Monthly interest amount (₹)</label><input id="iMonthly" type="number" min="0" step="0.01" placeholder="e.g. 4000"></div><div class="field"><label>Interest rate (% monthly – auto)</label><input id="iRate" readonly placeholder="Auto calculated"></div><div class="field"><label>Date given</label><input id="iDate" type="date"></div><div class="field"><label>Monthly reminder day</label><input id="iDay" type="number" min="1" max="31" placeholder="e.g. 5"></div><button class="primary" onclick="addInterestPerson()">＋ Add person</button></div><p class="subtle">Enter the monthly interest amount. The monthly interest rate is calculated automatically from the principal amount.</p></div><div class="card"><h2>Person-wise interest accounts</h2><div class="tablewrap"><table id="interestPeopleTable"></table></div><div id="interestPersonDetail" class="notice">Select a person to view their monthly interest ledger and record payments.</div></div></section><section id="business" class="hidden"><div id="incomeExpenseApp"></div><div id="legacyBusiness" hidden aria-hidden="true"><div class="card"><h2>Business Expenses</h2><p class="muted">Business-only expense ledger. Personal salary and spending will not be included here.</p><div class="formrow"><input id="bDate" type="date"><input id="bCategory" placeholder="Category"><input id="bDescription" placeholder="Description"><input id="bAmount" placeholder="Amount (₹)" type="number" min="0"><button class="primary" onclick="addBusinessExpense()">＋ Add expense</button></div></div><div class="card"><h2>Business expense history</h2><div class="tablewrap"><table id="businessExpenseTable"></table></div></div></div></section><section id="personal" class="hidden">
+
+/* ===== Due reminders ===== */
+.due-chip{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.due-chip.late{background:#fde4e1;color:#b42318}
+.due-chip.today{background:#fff0c7;color:#876112}
+.due-chip.soon{background:#e2f3e8;color:#0d6549}
+.due-h{margin:14px 0 4px;font-size:14px}
+.due-h.late{color:#b42318}.due-h.today{color:#876112}.due-h.soon{color:#0d6549}
+.due-box{margin-top:14px;padding:14px;border-radius:12px;background:#f8f0d5;border:1px solid #e7d9a9}
+.due-box p{margin:4px 0 10px}
+.due-card .ov-recent .ov-ramt{text-align:right}
+.due-card .ov-ramt b{color:var(--ink)}
+.due-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.due-chips .due-chip{margin-top:0;font-size:12.5px;padding:4px 12px}
+.due-scroll{max-height:min(62vh,560px);overflow:auto;padding-right:4px;margin-top:4px}
+.due-h.later{color:#697586}
+
+</style></head><body><div class="app"><aside class="side"><div class="brand">◈ Finance Manager</div><button class="nav active" data-page="home">▦ Overview</button><button class="nav" data-page="forex">↗ Forex Investment</button><button class="nav" data-page="cow">♧ Cow Farm</button><button class="nav" data-page="interest">₹ Interest Investment</button><button class="nav" data-page="business">▤ Income &amp; Expenses</button><button class="nav" data-page="personal">⌂ Personal Salary & Expenses</button><button class="nav" data-page="reports">▤ Reports & Tools</button><button class="nav" id="addPlanNav" onclick="openImportWizard()">＋ Add Investment Plan</button><div id="dynamicNavs"></div><button class="nav" id="dueNav" onclick="dueOpenSettings()">🔔 Reminders</button><button class="nav" id="lockNav" onclick="authLockNow()">🔒 Lock app</button><button class="nav" id="pwNav" onclick="authChangePw()">🔑 Change password</button></aside><main class="main"><div class="top"><div><h1 id="heading">Overview</h1><div class="muted">Business and personal finances, tracked separately</div></div><span class="pill active">Preview version</span></div><section id="home"><div id="overviewDashboard"></div><div id="legacyOverview" hidden aria-hidden="true"><div class="grid"><div class="card metric"><small>Total Forex investment</small><strong id="totalForex">—</strong></div><div class="card metric"><small>Forex received records</small><strong id="doneForex">—</strong></div><div class="card metric"><small>Cow farm expected returns</small><strong id="cowExpected">—</strong></div><div class="card metric"><small>Personal expenses</small><strong>Separate</strong></div></div><div class="card"><h2>Forex slot summary</h2><div class="tablewrap"><table id="summaryTable"></table></div></div><div class="grid" id="overviewInvestmentMetrics"></div></div></section><section id="forex" class="hidden"><div class="investment-hero forex-hero"><div class="ih-top"><span class="ih-mark">↗</span><span class="ih-tag">INVESTMENT DASHBOARD</span></div><h2>Forex Investment</h2><p>Track your forex capital, slots, returns and received payments in one place.</p><div class="ih-actions"><span>Portfolio overview</span><span>Payment tracking</span><span>Slot details</span></div></div><div class="grid" id="forexMetrics"></div><div class="card"><div class="sectionhead"><div><h2>Forex investment summary</h2><div class="subtle">Portfolio totals and payment status across all slots</div></div><button class="primary" onclick="addForexSlot()">＋ Add slot</button></div><div class="grid" id="forexSummaryMetrics"></div><div class="tablewrap"><table id="forexSummaryTable"></table></div></div><div class="card"><div class="sectionhead"><h2>Forex investment slots</h2><span class="subtle">Completed rows are locked; completed slots remain view-only</span></div><div class="tabs" id="slotTabs"></div><div id="slotContent"></div></div></section><section id="cow" class="hidden"><div class="investment-hero cow-hero"><div class="ih-top"><span class="ih-mark">♧</span><span class="ih-tag">INVESTMENT DASHBOARD</span></div><h2>Cow Farm Investment</h2><p>Monitor each farm plan, investor contribution and monthly return schedule.</p><div class="ih-actions"><span>Farm plans</span><span>Monthly returns</span><span>Investor sharing</span></div></div><div class="grid" id="cowMetrics"></div><div class="card"><div class="sectionhead"><div><h2>Cow Farm – investment summary</h2><p class="muted">Manage separate cow farm plans and their monthly return schedules.</p></div><button class="primary" onclick="addCowSlot()">＋ Add slot</button></div><div class="tablewrap"><table id="cowPlanSummary"></table></div></div><div class="card"><div class="sectionhead"><h2>Cow Farm payment schedule</h2><button onclick="deleteCowSlot()">Delete selected slot</button></div><div class="tabs" id="cowSlotTabs"></div><div class="tablewrap"><table id="cowTable"></table></div></div></section><section id="interest" class="hidden"><div class="investment-hero interest-hero"><div class="ih-top"><span class="ih-mark">₹</span><span class="ih-tag">INVESTMENT DASHBOARD</span></div><h2>Interest Investment</h2><p>Manage person-wise capital, monthly interest and payment history.</p><div class="ih-actions"><span>Investor accounts</span><span>Monthly interest</span><span>Payment ledger</span></div></div><div class="grid" id="interestMetrics"></div><div class="card"><h2>Add person / investment</h2><div class="formrow"><div class="field"><label>Person name</label><input id="iName" placeholder="Full name"></div><div class="field"><label>Mobile number (WhatsApp)</label><input id="iPhone" placeholder="91XXXXXXXXXX" type="tel"></div><div class="field"><label>Amount given (₹)</label><input id="iPrincipal" type="number" min="0" placeholder="Amount"></div><div class="field"><label>Monthly interest amount (₹)</label><input id="iMonthly" type="number" min="0" step="0.01" placeholder="e.g. 4000"></div><div class="field"><label>Interest rate (% monthly – auto)</label><input id="iRate" readonly placeholder="Auto calculated"></div><div class="field"><label>Date given</label><input id="iDate" type="date"></div><div class="field"><label>Monthly reminder day</label><input id="iDay" type="number" min="1" max="31" placeholder="e.g. 5"></div><button class="primary" onclick="addInterestPerson()">＋ Add person</button></div><p class="subtle">Enter the monthly interest amount. The monthly interest rate is calculated automatically from the principal amount.</p></div><div class="card"><h2>Person-wise interest accounts</h2><div class="tablewrap"><table id="interestPeopleTable"></table></div><div id="interestPersonDetail" class="notice">Select a person to view their monthly interest ledger and record payments.</div></div></section><section id="business" class="hidden"><div id="incomeExpenseApp"></div><div id="legacyBusiness" hidden aria-hidden="true"><div class="card"><h2>Business Expenses</h2><p class="muted">Business-only expense ledger. Personal salary and spending will not be included here.</p><div class="formrow"><input id="bDate" type="date"><input id="bCategory" placeholder="Category"><input id="bDescription" placeholder="Description"><input id="bAmount" placeholder="Amount (₹)" type="number" min="0"><button class="primary" onclick="addBusinessExpense()">＋ Add expense</button></div></div><div class="card"><h2>Business expense history</h2><div class="tablewrap"><table id="businessExpenseTable"></table></div></div></div></section><section id="personal" class="hidden">
 <div class="card"><div class="sectionhead"><div><h2>Personal Monthly Salary & Expenses</h2><p class="muted">Save each month's salary and expenses separately. Select any month later to view its complete records.</p></div></div>
 <div class="formrow" style="align-items:end"><div class="field"><label>Select month</label><input id="pMonth" type="month" onchange="renderPersonal()"></div><div class="field"><label>Salary received (₹)</label><input id="pSalary" placeholder="e.g. 31500" type="number" min="0"></div><button class="primary" onclick="savePersonalMonth()">Save monthly salary</button></div>
 </div>
@@ -1039,4 +1056,242 @@ renderFinanceReports=function(){
  }).join('')+'</div>':'<div class="slot-summary-empty">Add investors in Forex and Cow Farm slots to see person-wise reports.</div>';
 };
 renderPeople();renderFinanceReports();
-</script></body></html>
+
+/* ===== Due reminders: popup when the app opens, Overview list, phone notifications ===== */
+const DUE_KEY='financeManagerReminders',DUE_POP='financeManagerDuePopup';
+function dueSettings(){let o={};try{o=JSON.parse(localStorage.getItem(DUE_KEY)||'{}')}catch(e){}return Object.assign({days:1,notify:false,popup:true,number:''},o)}
+function dueSet(p){const o=Object.assign(dueSettings(),p);try{localStorage.setItem(DUE_KEY,JSON.stringify(o))}catch(e){}dueSnapshotSoon();return o}
+const dueISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function dueParse(v){if(!v)return null;const m=String(v).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);const d=parseFinanceDate(v);return d?new Date(d.getFullYear(),d.getMonth(),d.getDate()):null}
+function dueToday(){const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function dueDays(d){return Math.round((d-dueToday())/86400000)}
+function dueAddMonths(d,k){const f=new Date(d.getFullYear(),d.getMonth()+k,1),last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();return new Date(f.getFullYear(),f.getMonth(),Math.min(d.getDate(),last))}
+function dueMonthDay(y,m,day){const last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(Math.max(1,day),last))}
+/* Every unpaid amount that has a due date: Forex, Cow Farm, Interest, loan EMIs and loan interest */
+function dueItems(){
+ const out=[],T=dueToday(),push=(id,key,title,detail,amount,date)=>{if(date&&amount>0)out.push({id,key,title,detail,amount:Math.round(amount*100)/100,date:dueISO(date),days:dueDays(date)})};
+ const mk=m=>m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0');
+ DATA.slots.forEach((s,si)=>s.rows.forEach((r,ri)=>{const d=dueParse(r.date),pend=(+r.total||0)-rowReceived(r);if(d&&pend>0)push('fx|'+si+'|'+ri,'forex','Forex – '+s.name,'Payout',pend,d)}));
+ cowPlans.forEach((p,pi)=>p.rows.forEach((r,ri)=>{const d=dueParse(r.date),pend=(+r.expected||0)-(+r.received||0);if(d&&pend>0)push('cw|'+pi+'|'+ri,'cow','Cow Farm – '+p.name,'Monthly return',pend,d)}));
+ people.forEach((p,i)=>{const st=dueParse(p.date),day=Number(p.day)||(st?st.getDate():0);if(!day||!(+p.monthly>0))return;[-1,0,1].forEach(k=>{const m=new Date(T.getFullYear(),T.getMonth()+k,1),key=mk(m);if(st&&key<mk(st))return;if((p.payments||[]).some(x=>x.month===key))return;push('in|'+i+'|'+key,'interest','Interest – '+p.name,'Monthly interest',+p.monthly,dueMonthDay(m.getFullYear(),m.getMonth(),day))})});
+ const loans=o=>fdLoans(o).forEach(l=>{
+  const pays=l.payments||[];
+  if(l.repay==='emi'){const st=dueParse(l.emiStart),emi=fdNum(l.emi),tenure=Math.round(fdNum(l.tenure)),n=pays.filter(x=>x.type==='emi').length;if(!st||!(emi>0))return;for(let k=n;k<tenure&&k<n+36;k++){const d=dueAddMonths(st,k);if(dueDays(d)>90)break;push('emi|'+l.id+'|'+k,'loan','EMI – '+l.lender,o.name,emi,d)}}
+  else{const t=dueParse(l.date),c=fdCalc(l);if(!t||!(c.monthly>0))return;[-1,0,1].forEach(k=>{const m=new Date(T.getFullYear(),T.getMonth()+k,1),key=mk(m);if(key<=mk(t))return;if(pays.some(x=>x.type==='interest'&&String(x.date).startsWith(key)))return;push('li|'+l.id+'|'+key,'loan','Interest – '+l.lender,o.name,c.monthly,dueMonthDay(m.getFullYear(),m.getMonth(),t.getDate()))})}
+ });
+ DATA.slots.forEach(loans);cowPlans.forEach(loans);
+ return out.filter(x=>x.days<=90).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function dueGroups(items,n){return {overdue:items.filter(x=>x.days<0),today:items.filter(x=>x.days===0),soon:items.filter(x=>x.days>=1&&x.days<=n)}}
+function dueRel(d){return d<0?(-d)+(d===-1?' day':' days')+' overdue':d===0?'Due today':d===1?'Due tomorrow':'Due in '+d+' days'}
+const dueRs=a=>'₹'+Number(a).toLocaleString('en-IN');
+function dueNoteFor(g,items){
+ const n=items.length,title=g==='overdue'?(n===1?'Overdue payment':n+' overdue payments'):g==='today'?(n===1?'Payment due today':n+' payments due today'):(items.every(x=>x.days===1)?(n===1?'Payment due tomorrow':n+' payments due tomorrow'):(n===1?'Payment due soon':n+' payments due soon'));
+ const lines=items.slice(0,3).map(x=>x.title+' '+dueRs(x.amount)+(g==='soon'?' ('+dueRel(x.days).replace('Due ','')+')':''));if(n>3)lines.push('+'+(n-3)+' more');
+ return {title,body:lines.join('\n')};
+}
+/* storage shared with the background check (service worker) */
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('financeDue',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){try{const db=await idbOpen();return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)})}catch(e){return undefined}}
+async function idbPut(k,v){try{const db=await idbOpen();await new Promise(r=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>r();t.onerror=()=>r()})}catch(e){}}
+let dueTimer=0;
+function dueSnapshotSoon(){clearTimeout(dueTimer);dueTimer=setTimeout(dueSnapshot,600)}
+async function dueSnapshot(){try{const s=dueSettings();await idbPut('snap',{v:1,at:Date.now(),days:s.days,notify:s.notify,items:dueItems()})}catch(e){}}
+async function dueShow(msg,tag){
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification)return void await reg.showNotification(msg.title,{body:msg.body,icon:'icons/icon-192.png',badge:'icons/favicon-32.png',tag,data:{url:'./'}})}catch(e){}
+ try{new Notification(msg.title,{body:msg.body,icon:'icons/icon-192.png',tag})}catch(e){}
+}
+async function dueNotify(force){
+ const s=dueSettings();if(!s.notify||!('Notification' in window)||Notification.permission!=='granted')return 0;
+ const g=dueGroups(dueItems(),s.days),day=dueISO(dueToday()),done=(await idbGet('notified'))||{};let n=0;
+ for(const name of ['overdue','today','soon']){const items=g[name];if(!items.length)continue;const k=day+'|'+name;if(done[k]&&!force)continue;await dueShow(dueNoteFor(name,items),k);done[k]=1;n++}
+ Object.keys(done).forEach(k=>{if(!k.startsWith(day))delete done[k]});await idbPut('notified',done);return n;
+}
+async function dueRegisterPeriodic(){try{const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.periodicSync){const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state==='granted'){await reg.periodicSync.register('due-check',{minInterval:12*3600*1000});return true}}}catch(e){}return false}
+async function dueEnable(){
+ if(!('Notification' in window))return alert('This browser does not support notifications.');
+ let p=Notification.permission;if(p!=='granted')p=await Notification.requestPermission();
+ if(p!=='granted'){dueSet({notify:false});dueRenderSettings();return alert('Notifications are blocked. Allow notifications for this app in your phone or browser settings, then try again.')}
+ dueSet({notify:true});await dueSnapshot();await dueRegisterPeriodic();await dueNotify(false);dueRenderSettings();
+}
+function dueDisable(){dueSet({notify:false});dueRenderSettings()}
+/* WhatsApp message to your own number */
+function dueMessage(){
+ const s=dueSettings(),it=dueItems().filter(x=>x.days<=Math.max(7,s.days)),all=it.filter(x=>x.days>=0).concat(it.filter(x=>x.days<0).reverse()),lines=all.slice(0,15).map(x=>'• '+x.title+' – '+dueRs(x.amount)+' – '+dueRel(x.days).toLowerCase()+' ('+dueFmt(x.date)+')');
+ return all.length?'Due payments:\n'+lines.join('\n')+(all.length>15?'\n+'+(all.length-15)+' more':'')+'\nTotal: '+dueRs(all.reduce((a,x)=>a+x.amount,0)):'No payments due in the next 7 days.';
+}
+function dueWhatsApp(){
+ const s=dueSettings();let ph=String(s.number||'').replace(/\D/g,'');if(!ph){dueOpenSettings();return alert('Enter your WhatsApp number first.')}if(ph.length===10)ph='91'+ph;
+ window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(dueMessage()),'_blank');
+}
+const dueFmt=iso=>{const d=dueParse(iso);return d?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):iso};
+/* Overview card */
+function dueRow(x){
+ const cls=x.days<0?'late':x.days===0?'today':'soon',k=OV_ICONS[x.key==='loan'?'custom':x.key];
+ return `<li style="--c:${x.key==='loan'?'#8a6d3b':OV_COL[x.key]};--t:${x.key==='loan'?'#f1e9d8':OV_TINT[x.key]}"><div class="ov-ico">${k}</div><div class="ov-rmain"><b>${escapeHtml(x.title)}</b><span>${escapeHtml(x.detail)} · ${dueFmt(x.date)}</span></div><div class="ov-ramt"><b>${money(x.amount)}</b><span class="due-chip ${cls}">${dueRel(x.days)}</span></div></li>`;
+}
+let dueExpanded=false;try{dueExpanded=localStorage.getItem('financeManagerDueOpen')==='1'}catch(e){}
+function dueToggleList(){dueExpanded=!dueExpanded;try{localStorage.setItem('financeManagerDueOpen',dueExpanded?'1':'0')}catch(e){}renderDueReports()}
+function dueSection(t,c,items){return items.length?`<h3 class="due-h ${c}">${t} (${items.length})</h3><ul class="ov-recent due-list">${items.map(dueRow).join('')}</ul>`:''}
+function ovDueCard(){
+ try{
+  const s=dueSettings(),items=dueItems(),late=items.filter(x=>x.days<0),today=items.filter(x=>x.days===0),soon=items.filter(x=>x.days>0&&x.days<=7),later=items.filter(x=>x.days>7),total=items.length;
+  const notif=!('Notification' in window)?'':(s.notify&&Notification.permission==='granted')?'':'<button onclick="dueEnable()">🔔 Turn on phone notifications</button>';
+  const chips=[late.length?`<span class="due-chip late">${late.length} overdue</span>`:'',today.length?`<span class="due-chip today">${today.length} due today</span>`:'',soon.length?`<span class="due-chip soon">${soon.length} due in the next 7 days</span>`:''].join('');
+  const body=!total?'<div class="ov-empty">No payments are due in the next 90 days.</div>'
+   :dueExpanded?`<div class="due-scroll">${dueSection('Overdue','late',late.slice().reverse())}${dueSection('Due today','today',today)}${dueSection('Due in the next 7 days','soon',soon)}${dueSection('Later (next 90 days)','later',later)}</div>`
+   :`<div class="due-chips">${chips||'<span class="subtle">Nothing is due in the next 7 days.</span>'}${later.length?`<span class="subtle">${later.length} more later</span>`:''}</div>`;
+  return `<div class="card due-card"><div class="sectionhead"><div><h2>🔔 Due reminders</h2><div class="subtle">Reminder ${s.days===0?'on the due date':s.days+(s.days===1?' day':' days')+' before'}${total?' · '+total+' unpaid with a due date':''}</div></div><div class="actions">${total?`<button class="${dueExpanded?'':'primary'}" aria-expanded="${dueExpanded}" onclick="dueToggleList()">${dueExpanded?'Hide':'View'}</button>`:''}${notif}<button onclick="dueOpenSettings()">Reminder settings</button></div></div>${body}</div>`;
+ }catch(e){console.warn('Due card:',e);return ''}
+}
+/* Popup window and settings window share one overlay */
+let dueView=null;
+function dueEnsure(){let el=document.getElementById('dueOverlay');if(!el){el=document.createElement('div');el.id='dueOverlay';el.className='fd-overlay fd-hidden';el.addEventListener('click',e=>{if(e.target===el)dueClose()});document.body.appendChild(el);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dueView)dueClose()})}return el}
+function dueRawClose(){const el=document.getElementById('dueOverlay');if(el)el.classList.add('fd-hidden');dueView=null}
+function dueClose(){dueRawClose();window.navPopModal&&navPopModal(dueRawClose)}
+function dueOpen(view){const el=dueEnsure(),was=!!dueView;dueView=view;if(!was){el.classList.remove('fd-hidden');window.navPushModal&&navPushModal(dueRawClose)}}
+function dueShowPopup(){
+ const s=dueSettings(),g=dueGroups(dueItems(),s.days),sec=(t,c,items)=>items.length?`<h3 class="due-h ${c}">${t} (${items.length})</h3><ul class="ov-recent due-list">${items.slice(0,6).map(dueRow).join('')}</ul>${items.length>6?`<div class="subtle">+${items.length-6} more</div>`:''}`:'';
+ dueOpen('popup');
+ dueEnsure().innerHTML=`<div class="fd-modal" style="width:min(560px,100%)" role="dialog" aria-modal="true"><div class="fd-top"><div><h2>🔔 Payments due</h2><div class="subtle">${dueFmt(dueISO(dueToday()))}</div></div><button onclick="dueClose()" aria-label="Close">✕ Close</button></div><div class="fd-body">${sec('Overdue','late',g.overdue.slice().reverse())}${sec('Due today','today',g.today)}${sec(g.soon.every(x=>x.days===1)?'Due tomorrow':'Due soon','soon',g.soon)}<div class="actions" style="margin-top:14px"><button class="primary" onclick="dueClose()">OK</button><button onclick="dueWhatsApp()">Send to my WhatsApp</button><button onclick="dueOpenSettings()">Reminder settings</button></div></div></div>`;
+}
+function dueOpenSettings(){dueOpen('settings');dueRenderSettings()}
+function dueRenderSettings(){
+ if(dueView!=='settings')return;const s=dueSettings(),sup='Notification' in window,on=sup&&s.notify&&Notification.permission==='granted';
+ dueEnsure().innerHTML=`<div class="fd-modal" style="width:min(560px,100%)" role="dialog" aria-modal="true"><div class="fd-top"><div><h2>🔔 Reminder settings</h2><div class="subtle">Get alerted before a payment is due</div></div><button onclick="dueClose()" aria-label="Close">✕ Close</button></div><div class="fd-body">
+  <div class="fd-fields" style="grid-template-columns:1fr">
+   <label>Remind me<select id="due_days" onchange="dueSet({days:+this.value});dueRenderSettings()">${[[0,'On the due date'],[1,'1 day before'],[2,'2 days before'],[3,'3 days before'],[5,'5 days before'],[7,'7 days before']].map(o=>`<option value="${o[0]}" ${s.days===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+   <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" ${s.popup?'checked':''} style="width:auto;margin:0" onchange="dueSet({popup:this.checked})"> Show a popup when I open the app</label>
+   <label>My WhatsApp number<input id="due_num" type="tel" inputmode="tel" placeholder="e.g. 9876543210" value="${escapeHtml(s.number)}" onchange="dueSet({number:this.value.trim()})"></label></div>
+  <div class="due-box"><b>Phone notifications: ${on?'On':'Off'}</b><p class="subtle">${!sup?'This browser does not support notifications.':on?'You will get a notification on the day before a payment is due, on the due date, and for overdue payments.':'Turn on to get a notification on your phone.'}</p><div class="actions">${sup?(on?'<button onclick="dueTest()">Send test notification</button><button class="danger" onclick="dueDisable()">Turn off</button>':'<button class="primary" onclick="dueEnable()">Turn on notifications</button>'):''}<button onclick="dueWhatsApp()">Send due list to my WhatsApp</button></div></div>
+  <p class="ie-help">Notifications appear when you open the app. On an installed Android app your phone can also check in the background about twice a day, even when the app is closed. iPhone shows them when the app is opened. This website app cannot send an automatic SMS or WhatsApp message, so use the WhatsApp button to send yourself the list.</p></div></div>`;
+}
+async function dueTest(){await dueShow({title:'Test notification',body:'Reminders are working on this phone.'},'due-test')}
+/* Run when the app opens (after the password screen) */
+function dueAuto(){
+ if(document.documentElement.classList.contains('locked'))return void setTimeout(dueAuto,700);
+ dueSnapshotSoon();dueNotify(false);
+ const s=dueSettings(),day=dueISO(dueToday());
+ if(s.popup&&localStorage.getItem(DUE_POP)!==day){const g=dueGroups(dueItems(),s.days);if(g.overdue.length+g.today.length+g.soon.length){try{localStorage.setItem(DUE_POP,day)}catch(e){}dueShowPopup()}}
+}
+const _duePersist=persistFinanceData;persistFinanceData=function(){const r=_duePersist.apply(this,arguments);dueSnapshotSoon();return r};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dueAuto,300)});
+setTimeout(dueAuto,500);
+renderOverview();
+</script><style>
+.share-row{display:grid;grid-template-columns:2fr 1.4fr 1.4fr auto;gap:8px;margin:0 0 8px;align-items:end}
+.share-row label{display:block;font-size:12px}.share-row input{width:100%;box-sizing:border-box;margin-top:5px;padding:10px 12px;border:1px solid #d9d5c3;border-radius:10px;font:inherit;background:#fff}
+@media(max-width:600px){.share-row{grid-template-columns:1fr 1fr}}
+#shOpenBtn{margin:0 0 17px;padding:13px 20px;border:0;border-radius:12px;background:#0d6549;color:#fff;font:inherit;font-weight:700;cursor:pointer}#shOpenBtn[hidden]{display:none}
+.sm-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.sm-title h2{margin:0}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:0 0 17px;align-items:start}
+.sm-card{background:#fff;color:#17352a;border:1px solid #e7e3d3;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(20,60,45,.07)}
+.sm-card small,#lenderSummary small{color:#6c776f;font-size:12px}
+.sm-head{display:flex;align-items:center;gap:10px}.sm-head b{display:block;text-transform:capitalize}
+.sm-av{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.sm-tag{margin-left:auto;font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px;background:#e2f3e8;color:#0d6549;text-align:right}.sm-tag.due{background:#fdf0d5;color:#8a5a0a}
+.sm-big{margin:14px 0 6px}.sm-big strong{font-size:28px;color:var(--c);margin-right:6px}
+.sm-bar,.sm-split{height:8px;background:#ecebe2;border-radius:99px;overflow:hidden;margin:0 0 6px}.sm-bar i{display:block;height:100%}.sm-split{display:flex;height:12px;margin:6px 0 12px}
+.sm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}.sm-stats div{background:#f6f5ee;border-radius:10px;padding:8px}.sm-stats b{display:block;font-size:14px}
+.sm-card summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--c)}
+.sm-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #eee9da;margin-top:8px}.sm-line b,.sm-line small{display:block}.sm-line div+div{text-align:right}
+.sm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.sm-total td{font-weight:700;border-top:2px solid #0d6549}
+</style>
+<script>
+/* ===== Interest: money given by one or more people, each with an own amount and interest % ===== */
+const DEFAULT_GIVER='Govardhan';
+function shSum(list,key){return list.reduce((a,x)=>a+(Number(x[key])||0),0)}
+function shRound(n){return Math.round(n*100)/100}
+function shOf(p){return Array.isArray(p.shares)&&p.shares.length?p.shares:[{name:DEFAULT_GIVER,principal:Number(p.principal)||0,pct:Number(p.rate)||0}]}
+function shReceived(p){return (p.payments||[]).reduce((a,x)=>a+(Number(x.amount)||0),0)}
+/* One person's part of one account. Received interest is divided in the ratio of the interest %. */
+function shPart(p,s){const list=shOf(p),all=shSum(list,'pct'),ratio=all?(Number(s.pct)||0)/all:0;return {principal:Number(s.principal)||0,monthly:(Number(p.monthly)||0)*ratio,received:shReceived(p)*ratio}}
+function lenderTotals(){const map={};people.forEach(p=>shOf(p).forEach(s=>{const key=s.name.trim().toLowerCase(),x=map[key]||(map[key]={name:s.name.trim(),principal:0,monthly:0,received:0,accounts:[]}),v=shPart(p,s);x.principal+=v.principal;x.monthly+=v.monthly;x.received+=v.received;x.accounts.push({to:p.name,pct:Number(s.pct)||0})}));return Object.values(map)}
+function shRows(){return [...document.querySelectorAll('#shareRows .share-row')].map(r=>({name:r.querySelector('.sh-name').value.trim(),principal:r.querySelector('.sh-amt').value,pct:r.querySelector('.sh-pct').value}))}
+function shCalc(){const rows=shRows(),loan=+document.getElementById('iPrincipal').value||0,pct=shSum(rows,'pct'),given=shSum(rows,'principal');
+ document.getElementById('iRate').value=shRound(pct);document.getElementById('iMonthly').value=shRound(loan*pct/100);
+ document.getElementById('shareInfo').textContent='Amounts entered: '+money(shRound(given))+' of '+money(loan)+' · Total interest '+shRound(pct)+'% = '+money(shRound(loan*pct/100))+' per month'}
+function shAddRow(s){s=s||{name:'',principal:0,pct:''};const d=document.createElement('div');d.className='share-row';
+ d.innerHTML=`<label>Given by<input class="sh-name" list="giverNames" value="${escapeHtml(s.name)}" placeholder="Name"></label><label>Amount given (₹)<input class="sh-amt" type="number" min="0" value="${escapeHtml(s.principal)}"></label><label>Interest % per month<input class="sh-pct" type="number" min="0" step="0.01" value="${escapeHtml(s.pct)}"></label><button type="button" onclick="this.parentElement.remove();shCalc()">Remove</button>`;
+ document.getElementById('shareRows').appendChild(d);d.addEventListener('input',shCalc);shCalc()}
+function shReset(list){document.getElementById('shareRows').innerHTML='';(list||[{name:DEFAULT_GIVER,principal:'',pct:''}]).forEach(shAddRow)}
+addInterestPerson=function(){
+ const g=id=>document.getElementById(id).value,name=g('iName').trim(),phone=g('iPhone').trim(),principal=+g('iPrincipal');
+ if(!name||!phone||!(principal>0))return alert('Enter borrower name, mobile number and total amount given.');
+ const rows=shRows();
+ if(!rows.length||rows.some(s=>!s.name||+s.principal<0||s.pct===''||+s.pct<0))return alert('For each giver, enter a name and interest %. Amount can be 0.');
+ if(new Set(rows.map(s=>s.name.toLowerCase())).size!==rows.length)return alert('The same giver name is entered twice.');
+ const shares=rows.map(s=>({name:s.name,principal:+s.principal||0,pct:+s.pct}));
+ if(Math.abs(shSum(shares,'principal')-principal)>0.01)return alert("The givers' amounts must add up to the total amount given.");
+ const rate=shSum(shares,'pct'),editing=editingPerson>=0;
+ const p={name,phone,principal,shares,rate,monthly:shRound(principal*rate/100),date:g('iDate'),day:g('iDay'),payments:editing?people[editingPerson].payments:[]};
+ if(editing){people[editingPerson]=p;selectedPerson=editingPerson;editingPerson=-1}else{people.push(p);selectedPerson=people.length-1}
+ document.querySelector('#interest .primary').textContent='＋ Add account';
+ ['iName','iPhone','iPrincipal','iDate','iDay'].forEach(id=>document.getElementById(id).value='');shReset();renderPeople();
+};
+const shOldEdit=editInterestPerson;
+editInterestPerson=function(i){shOldEdit(i);shReset(shOf(people[i]))};
+/* ----- Summary by person ----- */
+const SH_COLORS=['#0d6549','#b9871c','#2c7a8c','#8a4f7d','#a4533a','#4a5fa8'];
+const shM=n=>money(shRound(n));
+function shData(){
+ const now=new Date(),mk=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),map={};
+ people.forEach(p=>{const list=shOf(p),all=shSum(list,'pct'),started=!p.date||p.date.slice(0,7)<=mk,monthGot=(p.payments||[]).filter(x=>x.month===mk).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  list.forEach(s=>{const key=s.name.trim().toLowerCase(),x=map[key]||(map[key]={name:s.name.trim(),principal:0,monthly:0,received:0,due:0,got:0,pending:0,accounts:[]}),v=shPart(p,s),got=all?monthGot*(Number(s.pct)||0)/all:0,due=started?v.monthly:0;
+   x.principal+=v.principal;x.monthly+=v.monthly;x.received+=v.received;x.due+=due;x.got+=got;x.pending+=Math.max(0,due-got);x.accounts.push({to:p.name,pct:Number(s.pct)||0,principal:v.principal,monthly:v.monthly,received:v.received})})});
+ return Object.values(map).map((x,i)=>Object.assign(x,{color:SH_COLORS[i%SH_COLORS.length],recovered:x.principal>0?x.received/x.principal*100:null}))}
+function shLeft(x){if(x.recovered===null)return 'Interest only';const left=x.principal-x.received;if(left<=0.005)return 'Principal fully recovered';return x.monthly>0?Math.ceil(left/x.monthly-1e-9)+' more months to recover':'—'}
+const shBar=(pct,color)=>`<div class="sm-bar"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${color}"></i></div>`;
+function lenderCard(x){return `<article class="sm-card" style="--c:${x.color}"><div class="sm-head"><span class="sm-av">${escapeHtml(x.name.charAt(0).toUpperCase())}</span><div><b>${escapeHtml(x.name)}</b><small>${x.accounts.length} ${x.accounts.length===1?'account':'accounts'}</small></div><span class="sm-tag ${x.pending>0.005?'due':''}">${x.pending>0.005?shM(x.pending)+' due this month':x.due>0?'Paid this month':'Nothing due'}</span></div>
+ <div class="sm-big"><strong>${x.recovered===null?shM(x.received):x.recovered.toFixed(2)+'%'}</strong><span>${x.recovered===null?'interest earned':'recovered'}</span></div>${shBar(x.recovered===null?100:x.recovered,x.color)}<small>${shLeft(x)}</small>
+ <div class="sm-stats"><div><small>Principal</small><b>${shM(x.principal)}</b></div><div><small>Monthly</small><b>${shM(x.monthly)}</b></div><div><small>Received</small><b>${shM(x.received)}</b></div></div>
+ <details><summary>Borrower breakdown</summary>${x.accounts.map(a=>`<div class="sm-line"><div><b>${escapeHtml(a.to)}</b><small>${shM(a.principal)} given · ${shRound(a.pct)}%</small></div><div><b>${shM(a.received)}</b><small>${shM(a.monthly)}/month</small></div></div>`).join('')}</details></article>`}
+function renderLenders(){const host=document.getElementById('lenderSummary'),list=shData();
+ document.getElementById('giverNames').innerHTML=[...new Set([DEFAULT_GIVER,'Gnanesh',...list.map(x=>x.name)])].map(n=>`<option value="${escapeHtml(n)}"></option>`).join('');
+ if(!list.length){host.innerHTML='';return}
+ const T={};['principal','monthly','received','pending'].forEach(k=>T[k]=shSum(list,k));const rec=T.principal?T.received/T.principal*100:0,share=x=>T.monthly?x.monthly/T.monthly*100:0;
+ host.innerHTML=`<div class="sm-title"><h2>Summary by person</h2><div class="actions"><button type="button" onclick="shDownload()">⬇ Download</button><button type="button" onclick="shShare()">Share on WhatsApp</button></div></div><div class="sm-grid">${list.map(lenderCard).join('')}</div>
+ <div class="card"><div class="sm-title"><h2>Merged interest</h2><b>${rec.toFixed(2)}% of total principal recovered</b></div><small>Share of monthly interest</small><div class="sm-split">${list.map(x=>`<i style="width:${share(x)}%;background:${x.color}" title="${escapeHtml(x.name)} ${share(x).toFixed(2)}%"></i>`).join('')}</div>
+ <div class="tablewrap"><table><tr><th>Person</th><th>Share</th><th>Principal</th><th>Monthly interest</th><th>Received</th><th>Due this month</th><th>Recovered</th></tr>${list.map(x=>`<tr><td><span class="sm-dot" style="background:${x.color}"></span>${escapeHtml(x.name)}</td><td>${share(x).toFixed(2)}%</td><td>${shM(x.principal)}</td><td>${shM(x.monthly)}</td><td>${shM(x.received)}</td><td>${shM(x.pending)}</td><td>${x.recovered===null?'—':x.recovered.toFixed(2)+'%'}</td></tr>`).join('')}<tr class="sm-total"><td>Total</td><td>100%</td><td>${shM(T.principal)}</td><td>${shM(T.monthly)}</td><td>${shM(T.received)}</td><td>${shM(T.pending)}</td><td>${rec.toFixed(2)}%</td></tr></table></div></div>`}
+function shDownload(){const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const rows=[['Person','Borrower','Interest %','Principal','Monthly interest','Received']];shData().forEach(x=>x.accounts.forEach(a=>rows.push([x.name,a.to,shRound(a.pct),shRound(a.principal),shRound(a.monthly),shRound(a.received)])));
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='Interest_Summary.csv';a.click();URL.revokeObjectURL(url)}
+function shShare(){const msg='Interest summary\n\n'+shData().map(x=>x.name+'\nPrincipal: '+shM(x.principal)+'\nMonthly: '+shM(x.monthly)+'\nReceived: '+shM(x.received)+(x.recovered===null?'':' ('+x.recovered.toFixed(2)+'%)')+'\nDue this month: '+shM(x.pending)).join('\n\n');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+/* Form: borrower details, then one row per giver */
+(function(){
+ const monthly=document.getElementById('iMonthly'),form=monthly.closest('.formrow');
+ monthly.closest('.field').style.display='none';
+ document.querySelector('#iName').closest('.field').querySelector('label').textContent='Given to (borrower name)';
+ document.querySelector('#iPrincipal').closest('.field').querySelector('label').textContent='Total amount given (₹)';
+ document.querySelector('#iRate').closest('.field').querySelector('label').textContent='Total interest % per month (auto)';
+ form.closest('.card').querySelector('h2').textContent='Add interest account';
+ form.nextElementSibling.textContent='Add one row for each person. Interest % is that person’s monthly share, calculated on the total amount given. Use amount 0 for someone who gets interest without giving principal.';
+ form.insertAdjacentHTML('afterend','<div style="margin-top:12px"><datalist id="giverNames"></datalist><div id="shareRows"></div><button type="button" onclick="shAddRow()">＋ Add another giver</button><p id="shareInfo" class="subtle" aria-live="polite"></p></div>');
+ document.querySelector('#interest .primary').textContent='＋ Add account';
+ document.getElementById('iPrincipal').addEventListener('input',shCalc);
+ document.getElementById('interestMetrics').insertAdjacentHTML('afterend','<div id="lenderSummary"></div>');
+ shReset();
+})();
+const shOldRender=renderPeople;
+renderPeople=function(){shOldRender();renderLenders();
+ document.querySelectorAll('#fmInterestCards .person-investment-card').forEach((card,i)=>{const p=people[i];card.querySelector('.pic-actions').insertAdjacentHTML('beforebegin','<div class="subtle" style="grid-column:1/-1">Given by: '+shOf(p).map(s=>{const v=shPart(p,s);return escapeHtml(s.name)+' – '+money(v.principal)+' at '+shRound(s.pct)+'% ('+money(shRound(v.monthly))+'/month)'}).join(' · ')+'</div>')})};
+renderPeople();
+/* Add / edit form stays closed until asked for */
+const shCard=document.getElementById('iName').closest('.card');
+shCard.id='shFormCard';shCard.hidden=true;
+shCard.insertAdjacentHTML('beforebegin','<button type="button" id="shOpenBtn" aria-controls="shFormCard" aria-expanded="false" onclick="shShowForm(true)">＋ Add interest account</button>');
+document.getElementById('shareInfo').parentElement.insertAdjacentHTML('beforeend','<button type="button" onclick="shCancel()">Cancel</button>');
+function shShowForm(open){shCard.hidden=!open;const b=document.getElementById('shOpenBtn');b.hidden=open;b.setAttribute('aria-expanded',String(open));if(open){shCard.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('iName').focus({preventScroll:true})}}
+function shCancel(){editingPerson=-1;document.querySelector('#shFormCard .primary').textContent='＋ Add account';['iName','iPhone','iPrincipal','iDate','iDay'].forEach(id=>document.getElementById(id).value='');shReset();shShowForm(false)}
+const shSave=addInterestPerson;
+addInterestPerson=function(){const n=people.length,editing=editingPerson>=0;shSave();if(people.length>n||(editing&&editingPerson<0))shShowForm(false)};
+const shEditFill=editInterestPerson;
+editInterestPerson=function(i){shShowForm(true);shEditFill(i)};
+/* Due reminders now live in Reports & Tools */
+document.getElementById('reports').insertAdjacentHTML('afterbegin','<div id="dueReportsHost"></div>');
+function renderDueReports(){document.getElementById('dueReportsHost').innerHTML=ovDueCard()}
+const shOldReports=renderFinanceReports;
+renderFinanceReports=function(){shOldReports();renderDueReports()};
+renderDueReports();
+</script>
+</body></html>

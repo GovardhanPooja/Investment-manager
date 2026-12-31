@@ -30,3 +30,15 @@ DESIGN (this version)
      Forex slots, Cow Farm plans and people. Monthly share is calculated automatically; type an amount
      when adding or editing a person to override it.
    - GitHub tip: the main file must be named index.html (all lowercase).
+
+DUE REMINDERS
+   - Reports & Tools shows a "Due reminders" list. A popup opens the first time you open the app each day
+     if something is overdue, due today or due within your reminder window (default: 1 day before).
+   - Open "Reminder settings" (Reports & Tools, More menu, or left menu) to choose the reminder time, turn on
+     phone notifications and save your WhatsApp number for the "Send due list to my WhatsApp" button.
+   - It covers Forex payouts, Cow Farm returns, Interest (needs the reminder day on the person), loan EMIs
+     and loan interest.
+   - Installed Android app: the phone can also check about twice a day while the app is closed.
+     iPhone: reminders show when you open the app. A website app cannot send SMS/WhatsApp automatically.
+   - Upload sw.js as well as index.html (reminders use the new sw.js).
+   - The Due reminders card shows a short summary; press View to see every item and Hide to close it.
